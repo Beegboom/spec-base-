@@ -1,45 +1,42 @@
 const form = document.querySelector("#specForm");
 const list = document.querySelector("#specList");
-const emptyState = document.querySelector("#emptyState");
-const clearAllButton = document.querySelector("#clearAll");
+
+// Массив для хранения спецификаций в памяти
+let specs = [];
 
 const STORAGE_KEY = "specBaseItems";
 
+// Загружаем данные из LocalStorage при старте
 const loadSpecs = () => {
-  const raw = localStorage.getItem(STORAGE_KEY);
-  return raw ? JSON.parse(raw) : [];
+  const saved = localStorage.getItem(STORAGE_KEY);
+  specs = saved ? JSON.parse(saved) : [];
 };
 
-const saveSpecs = (items) => {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+// Сохраняем данные в LocalStorage
+const saveSpecs = () => {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(specs));
 };
 
+// Отрисовываем список на странице
 const renderSpecs = () => {
-  const items = loadSpecs();
   list.innerHTML = "";
 
-  if (items.length === 0) {
-    emptyState.hidden = false;
-    return;
-  }
-
-  emptyState.hidden = true;
-
-  items.forEach((item) => {
-    const card = document.createElement("li");
-    card.className = "spec-card";
+  specs.forEach((spec) => {
+    const item = document.createElement("div");
+    item.className = "spec-card";
 
     const title = document.createElement("h3");
-    title.textContent = item.title;
+    title.textContent = spec.title;
 
     const details = document.createElement("p");
-    details.textContent = item.details;
+    details.textContent = spec.details;
 
-    card.append(title, details);
-    list.append(card);
+    item.append(title, details);
+    list.append(item);
   });
 };
 
+// Добавляем новую спецификацию из формы
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -50,17 +47,11 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  const items = loadSpecs();
-  items.unshift({ title, details, createdAt: Date.now() });
-  saveSpecs(items);
-
+  specs.push({ title, details });
+  saveSpecs();
+  renderSpecs();
   form.reset();
-  renderSpecs();
 });
 
-clearAllButton.addEventListener("click", () => {
-  localStorage.removeItem(STORAGE_KEY);
-  renderSpecs();
-});
-
+loadSpecs();
 renderSpecs();

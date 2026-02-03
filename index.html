@@ -8,41 +8,25 @@
   </head>
   <body>
     <main class="app">
-      <header>
-        <h1>База спецификаций</h1>
-        <p class="subtitle">Минимальная версия: добавляйте и храните записи в браузере.</p>
-      </header>
+      <h1>База спецификаций</h1>
 
-      <section class="form-card">
-        <h2>Новая спецификация</h2>
-        <form id="specForm">
-          <label>
-            Название
-            <input id="title" name="title" type="text" placeholder="Например, API v1" required />
-          </label>
+      <form id="specForm" class="form-card">
+        <label>
+          Название
+          <input id="title" name="title" type="text" required />
+        </label>
 
-          <label>
-            Описание
-            <textarea
-              id="details"
-              name="details"
-              rows="4"
-              placeholder="Коротко опишите, что входит в спецификацию"
-              required
-            ></textarea>
-          </label>
+        <label>
+          Описание
+          <textarea id="details" name="details" rows="3" required></textarea>
+        </label>
 
-          <div class="actions">
-            <button type="submit">Сохранить</button>
-            <button type="button" id="clearAll">Очистить все</button>
-          </div>
-        </form>
-      </section>
+        <button type="submit">Добавить</button>
+      </form>
 
       <section>
-        <h2>Список спецификаций</h2>
-        <ul id="specList" class="spec-list"></ul>
-        <p id="emptyState" class="empty">Пока записей нет. Добавьте первую!</p>
+        <h2>Список</h2>
+        <div id="specList"></div>
       </section>
     </main>
 
